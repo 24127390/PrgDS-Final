@@ -26,6 +26,10 @@ market cost, and rating prediction.
 The collection description attributes collection to Zomato API responses.
 The repository does not separately reproduce Zomato application data or
 currency exchange rates.
+The local CSV stores the United Kingdom currency label as `Pounds(��)` with
+replacement characters in place of the pound symbol. The intended symbol
+cannot be recovered from this local copy; analyses use country identifiers
+rather than relying on this display label.
 
 ## Related public work
 
@@ -80,20 +84,39 @@ These are contextual references, not copied solutions.
 | `notebooks/04_rq3_cost_and_ratings.ipynb` | RQ3 |
 | `notebooks/05_rq4_ml_rating_prediction.ipynb` | RQ4 |
 
-The older local files `02_analysis.ipynb` and `03_ml_question.ipynb` are
-placeholders and are not part of the final analysis workflow.
+The analysis is organized into the five notebooks listed above, with one
+notebook for each research question. The earlier template filenames
+`02_analysis.ipynb` and `03_ml_question.ipynb` are not part of the current
+workflow.
 
 ## Environment setup
 
+### Download the dataset
+
+1. Open the [Kaggle dataset page](https://www.kaggle.com/datasets/shrutimehta/zomato-restaurants-data) and download dataset version 2. Sign in to Kaggle if prompted.
+2. Extract the downloaded ZIP archive.
+3. Copy the restaurant CSV into this repository's `data/raw/` directory and rename it exactly to `ZomatoRestaurantDataset.csv`.
+4. Confirm the final path is `data/raw/ZomatoRestaurantDataset.csv`. The notebooks expect this exact filename. The raw CSV is excluded from Git, so each person cloning the repository must download and place their own copy.
+
+The CSV should contain 9,551 rows and 21 columns, including `Restaurant ID`, `Country Code`, `Cuisines`, and `Aggregate rating`.
+
+### Create the environment and run the notebooks
+
 ```bash
 conda env create -f environment.yml
-conda activate min_ds-env
-python -m ipykernel install --user --name min_ds-env
+conda activate progds
+python -m ipykernel install --user --name progds
 ```
 
+If the `progds` environment already exists, update it with
+`conda env update --name progds --file environment.yml`.
+
 Run notebooks from the repository root or use Jupyter's repository-root
-working directory. Notebooks use `PROJECT_ROOT = Path("..").resolve()` and
-load `data/raw/ZomatoRestaurantDataset.csv`.
+working directory. They load `data/raw/ZomatoRestaurantDataset.csv`.
+The first code cell in `01_collection_exploration.ipynb` checks that the
+active environment is `progds`, verifies the installed packages against
+`environment.yml`, and asserts that the downloaded CSV has the expected
+Zomato schema before the exploration cells run.
 
 ```bash
 jupyter lab
