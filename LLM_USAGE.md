@@ -1,6 +1,6 @@
 # LLM Usage Log
 
-According to the course guidelines (Section 6 – Academic Integrity and Use of LLMs), AI assistants were used strictly as a **tutor and technical reference** to explain concepts, troubleshoot error messages, and suggest standard library APIs. All data interpretation, final code execution, statistical conclusions, and written analyses were verified and written by the team members.
+This log records significant uses of AI assistants during the project, including explanations, troubleshooting, review, and the targeted changes described below. The team is responsible for reviewing, verifying, and understanding all submitted code and conclusions.
 
 ---
 
@@ -28,37 +28,24 @@ According to the course guidelines (Section 6 – Academic Integrity and Use of 
 
 ---
 
-## Member: Hưng — Project Setup and Targeted RQ1/RQ2 Updates
+## Member: Hưng (Nguyen Huu Ngoc Hung, 24127390) — RQ1, RQ2 & Project Documentation
 
-### 1. Project Requirements, Environment Setup, and Dataset Preparation
+### 1. Project Setup, Dataset Preparation & Requirements Review
+- **Tool:** GitHub Copilot
+- **What was asked:** How to organize the project repository, identify the dataset source and license information to document, configure the `progds` Conda environment, and verify the downloaded CSV before analysis. I also asked Copilot to compare the collection-exploration notebook versions and later review the project against the assignment requirements
+- **How the output was used / modified:** I selected the v2 collection notebook, documented the dataset download instructions in `README.md`, and used the environment and schema checks in the exploration notebook. Copilot reviewed the README and pointed out requirement coverage and omissions; I wrote the README content, verified the reported figures against the notebook outputs, and remained responsible for checking all factual claims. I also asked Copilot to put this usage log into the same numbered format as Phong's entries
 
-**Tool:** GitHub Copilot
+### 2. RQ1 — Cuisine Diversity and Ratings (`02_rq1_cuisine_diversity.ipynb`)
+- **Tool:** GitHub Copilot
+- **What was asked:** Why missing `Cuisines` records should not be counted as one cuisine, how to interpret the observed correlations, and whether the written conclusions matched the notebook outputs.
+- **How the output was used / modified:** I excluded the nine records with missing cuisine values from cuisine-count analysis and checked the reported Spearman correlations (`ρ = 0.118` overall and `ρ = 0.104` after limiting cuisine counts to 1–5). I used Copilot's explanations to review the interpretation and describe the result as an association rather than a causal effect
 
-During the initial setup, I used GitHub Copilot to help review the project against the assignment requirements and clarify some details about the environment and dataset preparation. I also asked for guidance on using `progds` as the Conda environment name and checking whether the necessary packages and dataset were available before starting the EDA notebook.
+### 3. RQ2 — Restaurant Services and Ratings (`03_rq2_restaurant_services.ipynb`)
+- **Tool:** GitHub Copilot
+- **What was asked:** How to interpret differences between pooled results, the large-city subset, and the Ridge model's reference-profile predictions, and how to explain the row-count change after the city filter
+- **How the output was used / modified:** I checked that the large-city filter retained 5,785 of 7,403 rated restaurants and kept the estimates distinct: the overall online-delivery difference (`−0.086`), the large-city raw difference (`+0.090`), and the Ridge reference-profile estimate (`+0.066`). The notebook describes these as different observational summaries, not causal effects
 
-Based on these discussions, I updated the README to explain how to download the dataset and place it at `data/raw/ZomatoRestaurantDataset.csv`, since the file was intentionally excluded from GitHub. I also updated the environment instructions to use `progds`.
-
-Initially, I had a separate validation script, but I later decided that these checks would be more convenient inside the notebook itself. Following this change, the validation code was moved to the first code cell of `01_collection_exploration.ipynb`. It checks the active environment, required packages, and basic dataset information, including its shape, schema, and unique restaurant IDs.
-
-A few implementation issues also came up during setup. The notebook initially relied on a specific working directory, so I asked for help making its file paths work whether it was launched from the repository root or the `notebooks` directory. I also encountered a VS Code issue where an outdated notebook buffer was displayed. Closing and reopening the correct file helped load the saved version.
-
-### 2. Targeted Review and Updates for RQ1 and RQ2
-
-**Tool:** GitHub Copilot
-
-While working on RQ1 and RQ2, I used GitHub Copilot mainly to clarify statistical results, review specific interpretations, and troubleshoot issues that I identified in the notebooks. I provided the relevant findings and explanations and asked for help checking whether the conclusions were consistent with the results.
-
-For **RQ1**, one issue identified during the review was that nine records with missing `Cuisines` values were being counted as restaurants offering one cuisine. I discussed this issue with Copilot and adjusted the analysis to exclude those records from the cuisine-count calculations. The reported Spearman correlations were then updated to `ρ = 0.118` and `ρ = 0.104` after excluding restaurants with more than five cuisines. I also asked for clarification on how to interpret the correlation results and their statistical meaning.
-
-For **RQ2**, I asked Copilot to help explain some differences between the overall results and those obtained from the large-city subset. In particular, the notebook was updated to report the reduction in the number of records after filtering, from `7,403` to `5,785`. The interpretation was also clarified to distinguish the negative overall unadjusted association between online delivery and ratings (`−0.086`) from the positive association in the selected large-city subset (`+0.090`). The positive Ridge regression estimate (`+0.066`) for the reference condition was also discussed separately, rather than treating these values as the same type of result.
-
-These discussions helped me refine the explanations and avoid overstating the findings. In particular, the results were described as associations rather than evidence of causal relationships.
-
-The conclusions and brief key findings added to the notebooks were based on my own supplied interpretations and findings, with Copilot helping to review and refine the wording. Its role was limited to these targeted requests; it did not independently carry out or write the complete RQ1 and RQ2 analyses.
-
-### 3. Verification and Other Issues
-
-After making the relevant updates, the affected notebooks were rerun to check that the changes did not introduce execution errors. Notebook validity and `git diff --check` were successfully verified.
-
-During the review, some additional issues related to RQ3 and RQ4 were noticed, including citation placeholders, inconsistencies in reported metrics, and the timing of a percentile feature. However, these issues were outside the scope of the RQ1/RQ2 updates described above and were not included as completed changes in this section.
-:::
+### 4. Targeted RQ3/RQ4 Review and Environment Troubleshooting
+- **Tool:** GitHub Copilot
+- **What was asked:** In a later review, I asked Copilot to check RQ3 and RQ4, help fix issues in those notebooks, and diagnose why statistical and machine-learning operations failed in the existing `progds` environment.
+- **How the output was used / modified:** Copilot made targeted changes rather than creating the complete notebooks: it clarified that the RQ3 subgroup results are stratified summaries rather than a fully adjusted model, documented the country-code/currency-label anomaly, revised the RQ4 unseen-country cost fallback, and aligned some RQ4 result text with saved outputs. It identified the BLAS runtime as an environment issue and added an OpenBLAS requirement to `environment.yml`. After updating the environment, Copilot ran the existing five notebooks in `progds`, checked that the cells completed without notebook errors, and saved the resulting outputs. I am responsible for reviewing these targeted edits and understanding the analysis before submission
